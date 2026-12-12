@@ -189,6 +189,11 @@ em{font-style:italic;color:var(--gold)}
 .menu .ml{padding:12px 24px 40px}
 .menu .mi{display:flex;width:100%;justify-content:space-between;align-items:center;padding:24px 2px;border-bottom:1px solid var(--line);text-align:left}
 .menu .mi span{font:400 29px/1.1 H,serif;color:var(--ink)}.menu .mi i{font-style:normal;font-size:20px;color:var(--ink)}
+.menu .mg .ms{display:none;padding:4px 0 14px 4px;border-bottom:1px solid var(--line)}
+.menu .mg.open .ms{display:block}.menu .mg.open>.mi{border-bottom:0}
+.menu .mg .pl{font-size:26px;line-height:1;transition:transform .2s}.menu .mg.open .pl{transform:rotate(45deg)}
+.menu .ms button{display:block;width:100%;text-align:left;padding:11px 2px;font:400 17px/1.3 B,sans-serif;color:var(--soft)}
+.menu .ms button:first-child{color:var(--ink);font-weight:500}
 </style></head><body>
 <header class="hd">
  <button class="hb" id="hl" aria-label="Back"></button>
@@ -351,9 +356,11 @@ function drawShop(){const C=colls();
 async function refreshMyOrders(){if(!S.orders.length)return;try{const r=await rpc('my_orders',{p_ids:S.orders.map(o=>o.id)});let ch=false;r.forEach(x=>{const o=S.orders.find(y=>y.id===x.id);if(o&&o.status!==x.status){o.status=x.status;ch=true}});const v=location.hash.split('/')[1];if(ch){save();if(['account','order','done'].includes(v))render()}}catch(e){}}
 /* menu */
 function openMenu(){const m=$('menu');const row=(t,js,ext)=>`<button class="mi" onclick="${js}"><span>${t}</span><i>${ext?'↗':'›'}</i></button>`;
+ const grp=c=>`<div class="mg"><button class="mi" onclick="this.parentNode.classList.toggle('open')"><span>${esc(c.name)}</span><i class="pl">+</i></button><div class="ms">`+
+  `<button onclick="fCol='${c.id}';fCat='all';go('#/shop')">All ${esc(c.name)}</button>`+
+  subsOf(c.id).map(s=>`<button onclick='fCol=${JSON.stringify(c.id)};fCat=${esc(JSON.stringify(s.name))};go("#/shop")'>${esc(s.name)}</button>`).join('')+`</div></div>`;
  m.innerHTML=`<div class="mh"><b>Menu</b><button onclick="closeMenu()" aria-label="Close">✕</button></div><div class="ml">`+
- row('All jewelry',"fCol='all';fCat='all';go('#/shop')")+
- colls().map(c=>row(esc(c.name),`fCol='${c.id}';fCat='all';go('#/shop')`)).join('')+
+ row('All jewelry',"fCol='all';fCat='all';go('#/shop')")+colls().map(grp).join('')+
  row('Book a viewing',"go('#/book')")+row('My account',"go('#/account')")+row('Instagram',"window.open(IGP,'_blank');closeMenu()",1)+`</div>`;
  m.classList.add('on');document.body.style.overflow='hidden'}
 function closeMenu(){$('menu').classList.remove('on');document.body.style.overflow=''}
