@@ -194,6 +194,8 @@ em{font-style:italic;color:var(--gold)}
 .menu .mg .pl{font-size:26px;line-height:1;transition:transform .2s}.menu .mg.open .pl{transform:rotate(45deg)}
 .menu .ms button{display:block;width:100%;text-align:left;padding:11px 2px;font:400 17px/1.3 B,sans-serif;color:var(--soft)}
 .menu .ms button:first-child{color:var(--ink);font-weight:500}
+.bk2{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px 0 10px;margin:0 0 14px;border:1px solid var(--line);border-radius:19px;background:#fff;font:500 14px B,sans-serif;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.bk2 svg{width:18px;height:18px}.bk2:active{transform:scale(.97)}
 </style></head><body>
 <header class="hd">
  <button class="hb" id="hl" aria-label="Back"></button>
@@ -279,7 +281,7 @@ ${L.length?`<section class="sec"><div class="sh"><h2>New &amp; loved</h2><a href
 <section class="sec"><div class="sh"><h2>@oro_jewelry.lb</h2><a href="${IGP}" target="_blank" rel="noopener">Follow</a></div>${igs.length?`<a class="ig" href="${IGP}" target="_blank" rel="noopener">${igs.map(u=>`<i ${bgu(u)}></i>`).join('')}</a>`:''}
 <div class="visit"><h3>Downtown Beirut &amp; Spot Choueifat Mall</h3><p>Downtown showroom Mon–Thu 12:00–4:30 PM, Fri–Sun by appointment. Accessories at Spot Choueifat.</p><a class="btn k" href="#/book">Book a visit</a></div></section>
 <div class="foot"><b>ORO</b>Where every detail shines</div>`},
-shop(){return `<div class="ttl"><h1>The collection</h1><p>Pick a collection, then a category.</p></div><section class="sec" style="padding-top:14px">
+shop(){return `<div class="ttl">${backBtn()}<h1>The collection</h1><p>Pick a collection, then a category.</p></div><section class="sec" style="padding-top:14px">
 <div class="chips" id="cc"></div><div class="chips c2" id="ck"></div><div class="grid" id="sg"></div></section>`},
 product(id){const p=P(id);if(!p)return `<div class="pad" style="margin-top:30px"><div class="empty"><h3>This piece is no longer available</h3><p>Have a look at the rest of the collection.</p><a class="btn k" href="#/shop">Shop the collection</a></div></div>`;
  const g=p.photos.length?p.photos:[''];const both=canBuy(p)&&canRent(p);pMode=canBuy(p)?'sale':'rent';
@@ -294,19 +296,19 @@ product(id){const p=P(id);if(!p)return `<div class="pad" style="margin-top:30px"
  ${act}
  <div class="perks"><div>${I.gift}Comes in the ORO gift box</div><div>${I.truck}Delivery all over Lebanon</div><div>${I.cash}Pay cash on delivery</div></div></div>
  ${(()=>{const m=DB.prods.filter(x=>x.id!==p.id&&collOf(x)?.id===collOf(p)?.id).slice(0,2);return m.length?`<section class="sec" style="padding-bottom:10px"><div class="sh"><h2>You may also like</h2></div><div class="grid">${m.map(card).join('')}</div></section>`:''})()}`},
-book(){return `<div class="bk" ${bgu(STATIC.book)}></div><div class="ttl"><h1>Book a private viewing</h1><p>Our Downtown Beirut showroom is by appointment. Pick what you're looking for and a day, and we call you to confirm your time.</p></div>
+book(){return `<div class="bk" ${bgu(STATIC.book)}></div><div class="ttl">${backBtn()}<h1>Book a private viewing</h1><p>Our Downtown Beirut showroom is by appointment. Pick what you're looking for and a day, and we call you to confirm your time.</p></div>
 <div class="pad"><div class="lbl">What are you looking for?</div><div class="bopts" id="bo">${['Bridal set','Engagement ring','Lab diamonds','Headpiece (rent or buy)','Custom design','A gift'].map((o,i)=>`<button class="${i?'':'on'}" onclick="[...this.parentNode.children].forEach(b=>b.classList.remove('on'));this.classList.add('on')">${o}</button>`).join('')}</div>
 <div class="lbl">Your details</div><div class="card"><div class="f"><label for="bn">Full name</label><input id="bn" autocomplete="name" value="${esc(S.me?.name||'')}"></div><div class="f"><label for="bp">Phone number</label><input id="bp" inputmode="tel" autocomplete="tel" placeholder="+961" value="${esc(S.me?.phone||'')}"></div><div class="f"><label for="bd">Preferred day</label><input id="bd" type="date"></div></div>
 <button class="btn k w" id="bbtn" onclick="bookIt()">Request my appointment</button><p class="note">We call you to confirm your time.</p></div>`},
 bag(){if(!S.bag.length)return `<div class="ttl"><h1>Your bag</h1></div><div class="pad" style="margin-top:14px"><div class="empty"><div class="ic">${I.bag}</div><h3>Your bag is empty</h3><p>Find a piece you love and add it to your bag.</p><a class="btn k" href="#/shop">Shop the collection</a></div></div>`;
  const ok=S.bag.filter(b=>{const p=P(b.id);return p&&!p.sold_out&&(b.mode==='rent'?canRent(p):canBuy(p))});const sub=ok.reduce((a,b)=>a+unit(P(b.id),b.mode)*b.q,0);const bad=S.bag.length-ok.length;
- return `<div class="ttl"><h1>Your bag</h1><p>${S.bag.reduce((a,b)=>a+b.q,0)} piece(s)</p></div><div class="pad">${S.bag.map((b,ix)=>{const p=P(b.id);const gone=!p||p.sold_out||(b.mode==='rent'?!canRent(p):!canBuy(p));
+ return `<div class="ttl">${backBtn()}<h1>Your bag</h1><p>${S.bag.reduce((a,b)=>a+b.q,0)} piece(s)</p></div><div class="pad">${S.bag.map((b,ix)=>{const p=P(b.id);const gone=!p||p.sold_out||(b.mode==='rent'?!canRent(p):!canBuy(p));
   return `<div class="li">${p?`<a href="#/p/${p.id}"><i ${bgu(p.photos[0])}></i></a>`:'<i></i>'}<div class="t"><b>${esc(p?p.name:b.name||'This piece')}</b><small>${gone?'<span style="color:#B4453A">No longer available</span>':esc((b.mode==='rent'?'Rental · ':'')+label(p))}</small>${gone?`<div class="q"><button style="width:auto;padding:0 12px;border-radius:15px;font-size:13px" onclick="bq(${ix},-99)">Remove</button></div>`:`<div class="q"><button onclick="bq(${ix},-1)" aria-label="Less">−</button><span>${b.q}</span><button onclick="bq(${ix},1)" aria-label="More">+</button></div>`}</div><div class="p">${gone?'':money(unit(p,b.mode)*b.q)}</div></div>`}).join('')}
  <div class="sum"><div><span>Pieces</span><b>${money(sub)}</b></div><div><span>Delivery</span><b>${DB.fee>0?money(DB.fee):'We confirm it when we call you'}</b></div><div><span>Total</span><b>${money(sub+DB.fee)}</b></div></div>
  ${bad?`<p class="note" style="margin:-4px 0 12px;color:#B4453A">Please remove the pieces that are no longer available.</p>`:''}
  <a class="btn k w" href="#/checkout" ${bad||!ok.length?'style="pointer-events:none;opacity:.4"':''}>Checkout</a><a class="btn l w" style="margin-top:10px" href="#/shop">Continue shopping</a></div>`},
 checkout(){if(!S.bag.length){setTimeout(()=>location.hash='#/bag');return ''}const m=S.me||{};const sub=S.bag.reduce((a,b)=>{const p=P(b.id);return a+(p?unit(p,b.mode)*b.q:0)},0);
- return `<div class="ttl"><h1>Checkout</h1><p>Fill in your details and we deliver to your door.</p></div>
+ return `<div class="ttl">${backBtn()}<h1>Checkout</h1><p>Fill in your details and we deliver to your door.</p></div>
  <div class="pad"><div class="lbl">Your details</div><div class="card"><div class="f"><label for="cn">Full name</label><input id="cn" autocomplete="name" value="${esc(m.name||'')}"></div><div class="f"><label for="cp">Phone number</label><input id="cp" inputmode="tel" autocomplete="tel" placeholder="+961" value="${esc(m.phone||'')}"></div></div>
  <div class="lbl">Delivery address</div><div class="card"><div class="f"><label for="ca">City, street, building and floor</label><textarea id="ca" autocomplete="street-address" placeholder="e.g. Achrafieh, Sursock street, Building 12, 3rd floor">${esc(m.address||'')}</textarea></div></div>
  <div class="lbl">Notes (optional)</div><div class="card"><div class="f"><textarea id="cg" placeholder="A gift message, the best time to call you…"></textarea></div></div>
@@ -316,7 +318,7 @@ checkout(){if(!S.bag.length){setTimeout(()=>location.hash='#/bag');return ''}con
 done(id){const o=S.orders.find(x=>x.id===id);if(!o)return V.account();return `<div class="ok"><div class="c">${I.check}</div><h1>Thank you, ${esc(o.name.split(' ')[0])}!</h1><p>Your order #${o.number} was received.<br>ORO will call you to confirm it.</p></div><div class="pad">${orderBody(o)}<a class="btn k w" href="#/shop" style="margin-top:6px">Continue shopping</a><a class="btn l w" href="#/account" style="margin-top:10px">See my orders</a></div>`},
 order(id){const o=S.orders.find(x=>x.id===id);if(!o)return V.account();return `<div class="ttl"><h1>Order #${o.number}</h1><p>${new Date(o.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</p></div><div class="pad">${orderBody(o)}<a class="btn l w" href="${IGL}" target="_blank" rel="noopener">${I.ig} Message ORO about this order</a></div>`},
 account(){const m=S.me;const favs=S.fav.map(P).filter(Boolean);
- return `<div class="prof"><div class="av">${m?esc(m.name[0].toUpperCase()):'O'}</div><div><b>${m?esc(m.name):'Welcome to ORO'}</b><span>${m?esc(m.phone):'Your orders and saved pieces show here.'}</span></div></div>
+ return `${navDepth>0?`<div style="padding:14px 22px 0">${backBtn()}</div>`:''}<div class="prof"><div class="av">${m?esc(m.name[0].toUpperCase()):'O'}</div><div><b>${m?esc(m.name):'Welcome to ORO'}</b><span>${m?esc(m.phone):'Your orders and saved pieces show here.'}</span></div></div>
  <div class="pad"><div class="lbl" style="margin-top:0">My orders</div>${S.orders.length?S.orders.map(o=>`<a class="oc2" href="#/order/${o.id}"><i ${bgu(o.items[0]?.photo)}></i><div class="t"><b>Order #${o.number}</b><small>${o.items.reduce((a,b)=>a+b.qty,0)} piece(s) · ${money(o.total)} · ${new Date(o.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small><span class="st st-${o.status}">${ST[o.status]||'Order received'}</span></div><span style="color:var(--soft)">›</span></a>`).join(''):`<div class="empty" style="padding:28px 18px"><h3>No orders yet</h3><p>When you place an order, you can follow it here.</p><a class="btn k" href="#/shop">Start shopping</a></div>`}
  <div class="lbl" id="saved">Saved pieces</div>${favs.length?`<div class="grid">${favs.map(card).join('')}</div>`:`<div class="card"><div class="row"><span>Tap the ♡ on any piece to save it here.</span></div></div>`}
  ${m?`<div class="lbl">My details</div><div class="card"><div class="row"><span>Phone</span><b>${esc(m.phone)}</b></div><div class="row"><span>Address</span><b>${esc(m.address||'—')}</b></div></div>`:''}
@@ -351,6 +353,7 @@ function drawShop(){const C=colls();
  if(fCat!=='all'&&!subs.includes(fCat))fCat='all';
  $('ck').innerHTML=['all',...subs].map(n=>`<button class="chip ${fCat===n?'on':''}" onclick='fCat=${esc(JSON.stringify(n))};drawShop()'>${n==='all'?'All categories':esc(n)}</button>`).join('');
  const L=DB.prods.filter(p=>(fCol==='all'||collOf(p)?.id===fCol)&&(fCat==='all'||subName(p)===fCat));
+ ['cc','ck'].forEach(id=>{const r=$(id),on=r.querySelector('.chip.on');if(on)r.scrollLeft=Math.max(0,on.offsetLeft-r.offsetLeft-20)});
  $('sg').innerHTML=L.length?L.map(card).join(''):`<div style="grid-column:1/-1" class="empty"><h3>New pieces coming soon</h3><p>${fCat!=='all'?esc(fCat)+' are on the way. ':''}Ask us on Instagram about what's in the showroom.</p><a class="btn k" href="${IGL}" target="_blank" rel="noopener">Message us</a></div>`}
 /* order statuses come live from the shop */
 async function refreshMyOrders(){if(!S.orders.length)return;try{const r=await rpc('my_orders',{p_ids:S.orders.map(o=>o.id)});let ch=false;r.forEach(x=>{const o=S.orders.find(y=>y.id===x.id);if(o&&o.status!==x.status){o.status=x.status;ch=true}});const v=location.hash.split('/')[1];if(ch){save();if(['account','order','done'].includes(v))render()}}catch(e){}}
@@ -365,6 +368,8 @@ function openMenu(){const m=$('menu');const row=(t,js,ext)=>`<button class="mi" 
  m.classList.add('on');document.body.style.overflow='hidden'}
 function closeMenu(){$('menu').classList.remove('on');document.body.style.overflow=''}
 function go(h){closeMenu();if(location.hash===h)render();else location.hash=h}
+let navDepth=0;
+const backBtn=()=>navDepth>0?`<button class="bk2" onclick="history.back()" aria-label="Back">${I.back}<span>Back</span></button>`:'';
 /* router */
 const TOP=['home','shop','book','bag','account'];
 function render(){const h=location.hash.replace(/^#\/?/,'').split('/');const v=h[0]||'home',a=h[1];
@@ -382,6 +387,6 @@ function visit(){try{const d=new Date().toISOString().slice(0,10);let id=localSt
 async function start(){const was=DB.ready;DB.err=false;if(!was)render();try{await loadDB();}catch(e){if(!DB.ready){DB.err=true}}const v=(location.hash.replace(/^#\/?/,'').split('/')[0])||'home';if(!was||['home','shop','p','bag'].includes(v)){const y=scrollY;render();if(was)scrollTo(0,y)}}
 $('wa').href=WA;
 document.addEventListener('input',e=>{const f=e.target.closest&&e.target.closest('.f');if(f)f.classList.remove('err')});
-window.addEventListener('hashchange',()=>{closeMenu();render()});badge();render();start();visit();refreshMyOrders();
+window.addEventListener('hashchange',()=>{navDepth++;closeMenu();render()});badge();render();start();visit();refreshMyOrders();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadDB().then(()=>{const v=location.hash.split('/')[1]||'home';if(['home','shop'].includes(v)){const y=scrollY;render();scrollTo(0,y)}}).catch(()=>{});refreshMyOrders()}});
 </script></body></html>
