@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#FFFFFF">
+<title>ORO · My shop</title>
+<style>
+:root{--bg:#F5F3EF;--card:#fff;--ink:#1D1A16;--soft:#77706A;--line:#E7E2DA;--gold:#9C7536;--goldbg:#F6EEDF;--green:#2F7A3E;--greenbg:#E6F2E8;--blue:#2D5784;--bluebg:#E6EEF8;--red:#A8352B;--redbg:#F8E6E3;--amber:#8A5A0B;--amberbg:#FBF0DA;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+.hidden{display:none!important}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;white-space:nowrap}
+.btn.main{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.danger{color:var(--red);border-color:#EBCFCB;background:#fff}
+.btn.danger.fill{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5;pointer-events:none}
+.btn svg{width:18px;height:18px}
+/* login */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.lbox{width:100%;max-width:380px;background:#fff;border-radius:20px;padding:32px 24px;border:1px solid var(--line)}
+.logo{font:500 30px/1 Georgia,"Times New Roman",serif;letter-spacing:.32em;text-align:center;padding-left:.32em}
+.logo small{display:block;font:600 10px/1 -apple-system,Segoe UI,sans-serif;letter-spacing:.3em;color:var(--gold);margin-top:8px}
+.lbox h1{font-size:21px;text-align:center;margin:26px 0 4px}
+.lbox p.s{color:var(--soft);text-align:center;font-size:14.5px;margin-bottom:22px}
+.err{background:var(--redbg);color:var(--red);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+/* fields */
+.fld{margin-bottom:16px}
+.fld>label,.lab{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.hint{font-size:13px;color:var(--soft);margin-top:5px}
+.in{width:100%;min-height:48px;border:1px solid #D9D2C7;border-radius:12px;padding:11px 13px;background:#fff;font-size:16px;outline:none}
+.in:focus{border-color:var(--ink)}
+textarea.in{min-height:84px;resize:vertical}
+.money{position:relative}.money .in{padding-left:28px}.money:before{content:"$";position:absolute;left:13px;top:12px;color:var(--soft)}
+.choice{display:flex;flex-wrap:wrap;gap:8px}
+.choice button{min-height:42px;padding:0 14px;border:1px solid #D9D2C7;border-radius:21px;background:#fff;font-size:14.5px}
+.choice button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.tog b{font-weight:600;display:block}.tog small{color:var(--soft);font-size:13px}
+.sw{position:relative;width:52px;height:32px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw i{position:absolute;inset:0;background:#D8D2C8;border-radius:16px;transition:.2s}
+.sw i:after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s}
+.sw input:checked+i{background:var(--green)}.sw input:checked+i:after{left:23px}
+/* shell */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in2{max-width:760px;margin:0 auto;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.top .brand{font:500 21px/1 Georgia,serif;letter-spacing:.28em}
+.top .acts{display:flex;gap:8px}
+main{max-width:760px;margin:0 auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom))}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in2{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 9px;font-size:12px;color:var(--soft);position:relative}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button.on{color:var(--ink);font-weight:600}nav.tabs button.on svg{color:var(--gold)}
+.badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:19px;height:19px;border-radius:10px;background:var(--red);color:#fff;font-size:11px;font-weight:700;line-height:19px;padding:0 5px}
+h1.pt{font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.pst{color:var(--soft);font-size:14.5px;margin-top:3px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.card h2{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h2 a,.card h2 button{font-size:14px;font-weight:600;color:var(--gold);text-decoration:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left}
+.stat span{display:block;font-size:13.5px;color:var(--soft)}
+.stat b{display:block;font-size:26px;font-weight:700;margin-top:2px;letter-spacing:-.01em}
+.stat small{display:block;font-size:12.5px;color:var(--soft)}
+.stat.hl{background:var(--ink);border-color:var(--ink);color:#fff}.stat.hl span,.stat.hl small{color:#CFC6B9}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.trio div{padding:4px 0}.trio div+div{border-left:1px solid var(--line)}
+.trio b{display:block;font-size:22px;font-weight:700}.trio span{font-size:12.5px;color:var(--soft)}
+.empty{text-align:center;padding:26px 12px;color:var(--soft)}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+/* pills */
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.p-new{background:var(--amberbg);color:var(--amber)}.p-confirmed{background:var(--bluebg);color:var(--blue)}.p-delivered{background:var(--greenbg);color:var(--green)}.p-cancelled{background:var(--redbg);color:var(--red)}
+.p-live{background:var(--greenbg);color:var(--green)}.p-sold{background:var(--amberbg);color:var(--amber)}.p-hidden{background:#EEEAE4;color:var(--soft)}
+/* filters */
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#fff;font-size:14.5px;color:var(--ink)}
+.filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters button em{font-style:normal;opacity:.6;margin-left:5px}
+.search{margin-bottom:12px}
+/* order list */
+.ord{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.ord .m{flex:1;min-width:0}.ord .m b{display:block;font-size:16px}.ord .m small{display:block;color:var(--soft);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ord .r{text-align:right;flex:none}.ord .r b{display:block;font-size:16px;margin-bottom:4px}
+/* product list */
+.prod{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:10px}
+.prod .row{display:flex;gap:12px;align-items:center}
+.th{width:68px;height:80px;border-radius:10px;object-fit:cover;background:#EEE9E2;flex:none;display:block}
+.prod .m{flex:1;min-width:0}.prod .m b{display:block;font-size:16px;line-height:1.25}.prod .m small{display:block;color:var(--soft);font-size:13.5px;margin:2px 0 4px}
+.prod .pr{font-weight:700;font-size:15px;margin-right:6px}
+.acts4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+/* categories */
+.cat{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.cat .nm b{font-weight:600}.cat .nm small{display:block;color:var(--soft);font-size:13px}
+.cat .bt{display:flex;gap:6px}
+/* sheets & dialogs */
+.scrim{position:fixed;inset:0;background:rgba(20,16,12,.45);z-index:40;opacity:0;pointer-events:none;transition:.2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;top:0;z-index:41;background:var(--bg);transform:translateY(100%);transition:transform .25s ease;display:flex;flex-direction:column}
+.sheet.on{transform:none}
+@media(min-width:760px){.sheet{left:50%;width:640px;margin-left:-320px;top:24px;bottom:24px;border-radius:18px;overflow:hidden}}
+.sh-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line);min-height:58px}
+.sh-h h3{font-size:18px;font-weight:700}
+.sh-b{flex:1;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.sh-f{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.sh-f .btn{flex:1}
+.dlg{position:fixed;left:16px;right:16px;top:50%;transform:translateY(-50%) scale(.96);opacity:0;pointer-events:none;z-index:51;max-width:420px;margin:0 auto;background:#fff;border-radius:18px;padding:22px 18px 16px;transition:.18s}
+.dlg.on{opacity:1;pointer-events:auto;transform:translateY(-50%)}
+.dlg h3{font-size:19px;font-weight:700;margin-bottom:6px}.dlg p{color:var(--soft);font-size:15px;margin-bottom:14px}
+.dlg .bts{display:flex;gap:10px;margin-top:6px}.dlg .bts .btn{flex:1}
+#dscrim{z-index:50}
+/* photos editor */
+.phs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ph{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#EEE9E2}
+.ph .b{display:flex;flex-direction:column;gap:4px;padding:6px}
+.ph .b button{font-size:12.5px;font-weight:600;min-height:30px;border-radius:8px;border:1px solid var(--line)}
+.ph .b .rm{color:var(--red)}
+.ph .mn{font-size:12px;font-weight:700;color:var(--gold);text-align:center;padding:5px 0 0}
+.addph{border:2px dashed #CFC6B8;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:4/5.9;font-weight:600;font-size:14px;color:var(--ink);background:#fff}
+.addph svg{width:26px;height:26px;color:var(--gold)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px}.kv span{color:var(--soft)}.kv b{font-weight:600;word-break:break-word}
+.it{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.it:first-of-type{border-top:0}
+.it .th{width:52px;height:62px}.it .m{flex:1}.it .m small{display:block;color:var(--soft);font-size:13.5px}
+.tot{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}.tot.b{font-weight:700;font-size:17px;border-top:1px solid var(--line);margin-top:4px;padding-top:10px}
+.stack{display:grid;gap:10px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;z-index:60;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;transition:.22s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.loading{padding:60px 0;text-align:center;color:var(--soft)}
+.req{padding:12px 0;border-top:1px solid var(--line)}.req:first-of-type{border-top:0;padding-top:0}
+.req b{display:block}.req small{display:block;color:var(--soft);font-size:13.5px}
+.req .bt{display:flex;gap:8px;margin-top:8px}
+</style></head>
+<body>
+<section class="login hidden" id="login"><div class="lbox">
+ <div class="logo">ORO<small>MY SHOP</small></div>
+ <h1>Sign in</h1><p class="s">Use the username and password you were given.</p>
+ <div class="err hidden" id="lerr"></div>
+ <form id="lform" onsubmit="signIn(event)">
+ <div class="fld"><label for="lu">Username</label><input class="in" id="lu" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+ <div class="fld"><label for="lp">Password</label><input class="in" id="lp" type="password" autocomplete="current-password" required></div>
+ <button class="btn main block" id="lbtn" type="submit">Sign in</button>
+ </form>
+</div></section>
+<section class="login hidden" id="setup"><div class="lbox">
+ <div class="logo">ORO<small>MY SHOP</small></div>
+ <h1>Create the owner login</h1><p class="s">One-time setup.</p>
+ <div class="err hidden" id="serr"></div>
+ <form onsubmit="createOwner(event)">
+ <div class="fld"><label for="su">Username</label><input class="in" id="su" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+ <div class="fld"><label for="sp">Password</label><input class="in" id="sp" type="password" autocomplete="new-password" minlength="8" required></div>
+ <button class="btn main block" id="sbtn" type="submit">Create login</button>
+ </form>
+</div></section>
+
+<div id="app" class="hidden">
+ <header class="top"><div class="in2"><span class="brand">ORO</span><div class="acts"><a class="btn sm" href="../" target="_blank" rel="noopener">See my website</a></div></div></header>
+ <main id="main"></main>
+ <nav class="tabs"><div class="in2" id="nav"></div></nav>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" aria-modal="true" role="dialog"><div class="sh-h"><h3 id="sht"></h3><button class="btn sm" onclick="closeSheet()">Close</button></div><div class="sh-b" id="shb"></div><div class="sh-f" id="shf"></div></section>
+<div class="scrim" id="dscrim"></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"></div>
+<input type="file" id="fpick" accept="image/*" multiple hidden>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="supabase.js"></script>
+<script>
+const SB='https://swhfsbtqltskrgmxrlck.supabase.co',KEY='sb_publishable_dmm6_8tGc9cirPI0_XD7Ew_YNWYOWMU',SHOP='oro',BUCKET='shop-photos';
+const db=supabase.createClient(SB,KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'oro-owner'}});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+(Math.round((+n||0)*100)/100).toLocaleString('en-US');
+const STATUS={new:'New',confirmed:'Confirmed',delivered:'Delivered',cancelled:'Cancelled'};
+const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const NAV=[['overview','Overview','<path d="M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/>'],['orders','Orders','<path d="M6 3h12l1 18H5z"/><path d="M9 8h6M9 12h6M9 16h3"/>'],['products','Products','<path d="M12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>'],['categories','Categories','<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/>']];
+let D={cats:[],prods:[],orders:[],reqs:[],visits:[]},view='overview',OF=null,PF='all',PQ='',loaded=false,user=null;
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+const plain=e=>{const m=(e&&e.message)||'';if(/fetch|network|Failed/i.test(m))return 'No internet connection. Please try again.';if(/JWT|session|auth/i.test(m))return 'Please sign in again.';return 'Something went wrong. Please try again.'};
+
+/* ---------- sign in ---------- */
+async function signIn(ev){ev.preventDefault();const b=$('lbtn');b.disabled=true;b.textContent='Signing in…';$('lerr').classList.add('hidden');
+ const {data,error}=await db.auth.signInWithPassword({email:toEmail($('lu').value),password:$('lp').value});
+ if(error){showErr(/invalid/i.test(error.message)?'Wrong username or password. Please try again.':plain(error));b.disabled=false;b.textContent='Sign in';return}
+ if(!(await isOwner(data.user))){await db.auth.signOut();showErr('This account can’t open the ORO dashboard.');b.disabled=false;b.textContent='Sign in';return}
+ b.disabled=false;b.textContent='Sign in';enter(data.user)}
+const toEmail=u=>{u=u.trim().toLowerCase();return u.includes('@')?u:u+'@golivelebanon.site'};
+const userName=e=>String(e||'').replace(/@golivelebanon\.site$/,'');
+function showErr(t){const e=$('lerr');e.textContent=t;e.classList.remove('hidden')}
+async function isOwner(u){if(!u)return false;const {data}=await db.from('shop_admins').select('shop_id').eq('user_id',u.id).eq('shop_id',SHOP).maybeSingle();return !!data}
+function enter(u){user=u;$('login').classList.add('hidden');$('app').classList.remove('hidden');OF=null;loadAll()}
+async function signOut(){closeDlg();await db.auth.signOut();location.reload()}
+async function createOwner(ev){ev.preventDefault();const b=$('sbtn');b.disabled=true;const {data,error}=await db.auth.signUp({email:toEmail($('su').value),password:$('sp').value});if(error){const e=$('serr');e.textContent=error.message;e.classList.remove('hidden');b.disabled=false;return}$('setup').querySelector('h1').textContent='Login created';$('setup').querySelector('form').classList.add('hidden');$('setup').querySelector('.s').textContent=data.session?'Signed in. Waiting for the shop to be connected.':'Created.'}
+async function boot(){enter({id:null,email:'oro'});return;const {data:{session}}=await db.auth.getSession();if(session&&await isOwner(session.user))enter(session.user);else{if(session)await db.auth.signOut();$('login').classList.remove('hidden')}}
+
+/* ---------- data ---------- */
+async function loadAll(quiet){
+ if(!quiet&&!loaded)$('main').innerHTML='<div class="loading">Loading your shop…</div>';
+ const since=new Date(Date.now()-31*864e5).toISOString().slice(0,10);
+ const [c,p,o,r,v]=await Promise.all([
+  db.from('categories').select('*').eq('shop_id',SHOP).order('sort').order('created_at'),
+  db.from('products').select('*').eq('shop_id',SHOP).order('sort').order('created_at',{ascending:false}),
+  db.from('orders').select('*').eq('shop_id',SHOP).order('created_at',{ascending:false}),
+  db.from('requests').select('*').eq('shop_id',SHOP).order('created_at',{ascending:false}),
+  db.from('visits').select('day').eq('shop_id',SHOP).gte('day',since)]);
+ const err=[c,p,o,r,v].find(x=>x.error);
+ if(err){if(!quiet)$('main').innerHTML=`<div class="card empty"><b>Couldn’t load your shop</b>${esc(plain(err.error))}<div style="margin-top:12px"><button class="btn main" onclick="loadAll()">Try again</button></div></div>`;return}
+ D={cats:c.data,prods:p.data,orders:o.data,reqs:r.data,visits:v.data};loaded=true;
+ if(OF===null)OF=D.orders.some(x=>x.status==='new')?'new':'all';
+ if(!(quiet&&($('sheet').classList.contains('on')||$('dlg').classList.contains('on'))))render(quiet)}
+setInterval(()=>{if(user&&!document.hidden)loadAll(true)},30000);
+document.addEventListener('visibilitychange',()=>{if(user&&!document.hidden)loadAll(true)});
+const colls=()=>D.cats.filter(c=>!c.parent_id);
+const subsOf=id=>D.cats.filter(c=>c.parent_id===id);
+const cat=id=>D.cats.find(c=>c.id===id);
+const collOfP=p=>{const s=cat(p.category_id);return s?(s.parent_id?cat(s.parent_id):s):null};
+const where=p=>{const s=cat(p.category_id);if(!s)return 'No category';const m=s.parent_id?cat(s.parent_id):null;return (m?m.name+' · ':'')+s.name};
+const isHead=id=>/headpiece/i.test(cat(id)?.name||'');
+function priceLine(p){const a=[];if(p.offer!=='rent')a.push(p.price!=null?money(p.price):'Price on request');if(p.offer!=='sale')a.push('Rent '+(p.rent_price!=null?money(p.rent_price):'price on request'));return a.join(' · ')}
+const nItems=o=>(o.items||[]).reduce((a,i)=>a+(+i.qty||0),0);
+const fmt=s=>{const d=new Date(s);const today=new Date();const same=d.toDateString()===today.toDateString();const y=new Date(Date.now()-864e5).toDateString()===d.toDateString();return (same?'Today':y?'Yesterday':d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
+
+/* ---------- layout ---------- */
+function go(v){view=v;render();scrollTo(0,0)}
+function render(keep){const y=scrollY;const nn=D.orders.filter(o=>o.status==='new').length;
+ $('nav').innerHTML=NAV.map(([k,t,d])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${svg(d)}<span>${t}</span>${k==='orders'&&nn?`<span class="badge">${nn}</span>`:''}</button>`).join('');
+ $('main').innerHTML=({overview,orders,products,categories})[view]();if(keep)scrollTo(0,y)}
+
+/* ---------- overview ---------- */
+function overview(){const now=new Date(),m0=new Date(now.getFullYear(),now.getMonth(),1);
+ const live=D.orders.filter(o=>o.status!=='cancelled');const inM=live.filter(o=>new Date(o.created_at)>=m0);
+ const rev=inM.reduce((a,o)=>a+ +o.total,0);const nw=D.orders.filter(o=>o.status==='new').length;const toDeliver=D.orders.filter(o=>o.status==='confirmed').length;
+ const dayStr=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ const today=dayStr(now),d7=dayStr(new Date(Date.now()-6*864e5)),d30=dayStr(new Date(Date.now()-29*864e5));
+ const vT=D.visits.filter(v=>v.day===today).length,v7=D.visits.filter(v=>v.day>=d7).length,v30=D.visits.filter(v=>v.day>=d30).length;
+ const onSite=D.prods.filter(p=>p.visible&&!p.sold_out).length,sold=D.prods.filter(p=>p.sold_out).length,hid=D.prods.filter(p=>!p.visible).length;
+ const hr=now.getHours();const reqs=D.reqs.filter(r=>!r.done);
+ return `<div class="head"><div><h1 class="pt">Good ${hr<12?'morning':hr<18?'afternoon':'evening'}</h1><p class="pst">Here is your shop today.</p></div></div>
+ <div class="stats">
+  <button class="stat ${nw?'hl':''}" onclick="OF='new';go('orders')"><span>New orders</span><b>${nw}</b><small>${nw?'Waiting for you to confirm':'Nothing waiting'}</small></button>
+  <button class="stat" onclick="OF='confirmed';go('orders')"><span>To deliver</span><b>${toDeliver}</b><small>Confirmed, not delivered yet</small></button>
+  <div class="stat"><span>Orders this month</span><b>${inM.length}</b><small>Not counting cancelled</small></div>
+  <div class="stat"><span>Sales this month</span><b>${money(rev)}</b><small>Not counting cancelled</small></div>
+ </div>
+ <div class="card"><h2>People who visited your website</h2><div class="trio"><div><b>${vT}</b><span>Today</span></div><div><b>${v7}</b><span>Last 7 days</span></div><div><b>${v30}</b><span>Last 30 days</span></div></div></div>
+ <div class="card"><h2>Latest orders ${D.orders.length?`<button onclick="OF='all';go('orders')">See all</button>`:''}</h2>${D.orders.length?D.orders.slice(0,4).map(ordRow).join(''):`<div class="empty"><b>No orders yet</b>When a customer orders on your website, it shows here.</div>`}</div>
+ <div class="card"><h2>Viewing requests</h2>${reqs.length?reqs.map(r=>`<div class="req"><b>${esc(r.name)} · ${esc(r.phone)}</b><small>${esc(r.wish||'Showroom visit')}${r.day?' · wants to come '+new Date(r.day+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):''}</small><small>Sent ${fmt(r.created_at)}</small><div class="bt"><a class="btn sm" href="tel:${esc(r.phone.replace(/[^\d+]/g,''))}">Call</a><button class="btn sm" onclick="reqDone('${r.id}')">Mark as done</button></div></div>`).join(''):`<div class="empty"><b>No viewing requests</b>When a customer asks to visit the showroom from your website, it shows here.</div>`}</div>
+ <div class="card"><h2>Your website <button onclick="go('products')">Products</button></h2><div class="trio"><div><b>${onSite}</b><span>On sale</span></div><div><b>${sold}</b><span>Sold out</span></div><div><b>${hid}</b><span>Hidden</span></div></div></div>`}
+async function reqDone(id){const {error}=await db.from('requests').update({done:true}).eq('id',id);if(error)return toast(plain(error));D.reqs.find(r=>r.id===id).done=true;toast('Marked as done');render(true)}
+
+/* ---------- orders ---------- */
+function ordRow(o){return `<button class="ord" onclick="openOrder('${o.id}')"><div class="m"><b>#${o.number} · ${esc(o.name)}</b><small>${fmt(o.created_at)} · ${nItems(o)} piece${nItems(o)>1?'s':''}</small></div><div class="r"><b>${money(o.total)}</b><span class="pill p-${o.status}">${STATUS[o.status]}</span></div></button>`}
+function orders(){const cnt=k=>k==='all'?D.orders.length:D.orders.filter(o=>o.status===k).length;
+ const L=D.orders.filter(o=>OF==='all'||o.status===OF);
+ const emptyTxt={new:'No new orders',confirmed:'No orders waiting for delivery',delivered:'No delivered orders yet',cancelled:'No cancelled orders',all:'No orders yet'}[OF];
+ return `<div class="head"><div><h1 class="pt">Orders</h1><p class="pst">Tap an order to see it and change its status.</p></div></div>
+ <div class="filters">${['new','confirmed','delivered','cancelled','all'].map(k=>`<button class="${OF===k?'on':''}" onclick="OF='${k}';render()">${k==='all'?'All':STATUS[k]}<em>${cnt(k)}</em></button>`).join('')}</div>
+ ${L.length?L.map(ordRow).join(''):`<div class="card empty"><b>${emptyTxt}</b>${OF==='all'||OF==='new'?'When a customer orders on your website, it shows here.':''}</div>`}`}
+function openOrder(id){const o=D.orders.find(x=>x.id===id);if(!o)return;const ph=(o.phone||'').replace(/[^\d+]/g,'');let wa=ph.replace(/\D/g,'');if(wa.length===8||(wa.length===7))wa='961'+wa.replace(/^0/,'');
+ $('sht').textContent='Order #'+o.number;
+ $('shb').innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b style="font-size:17px">${money(o.total)}</b><div class="hint" style="margin:0">${fmt(o.created_at)} · Cash on delivery</div></div><span class="pill p-${o.status}">${STATUS[o.status]}</span></div></div>
+ <div class="card"><h2>Customer</h2><div class="kv"><span>Name</span><b>${esc(o.name)}</b><span>Phone</span><b>${esc(o.phone)}</b><span>Address</span><b>${esc(o.address)}</b>${o.notes?`<span>Notes</span><b>${esc(o.notes)}</b>`:''}</div>
+ <div class="acts4"><a class="btn" href="tel:${esc(ph)}">Call customer</a><a class="btn" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp customer</a></div></div>
+ <div class="card"><h2>Pieces</h2>${(o.items||[]).map(i=>`<div class="it">${i.photo?`<img class="th" src="${esc(i.photo)}" alt="">`:'<div class="th"></div>'}<div class="m"><b>${esc(i.name)}</b><small>${i.mode==='rent'?'Rental · ':''}${i.qty} × ${money(i.price)}</small></div><b>${money(i.qty*i.price)}</b></div>`).join('')}
+ <div style="margin-top:8px"><div class="tot"><span>Pieces</span><span>${money(o.subtotal)}</span></div>${+o.delivery_fee>0?`<div class="tot"><span>Delivery</span><span>${money(o.delivery_fee)}</span></div>`:''}<div class="tot b"><span>Total to collect</span><span>${money(o.total)}</span></div></div></div>
+ <button class="btn danger block" style="margin-top:6px" onclick="delOrder('${o.id}')">Delete order</button>`;
+ const B={new:`<button class="btn danger" onclick="setStatus('${o.id}','cancelled')">Cancel order</button><button class="btn gold" onclick="setStatus('${o.id}','confirmed')">Confirm order</button>`,
+  confirmed:`<button class="btn danger" onclick="setStatus('${o.id}','cancelled')">Cancel order</button><button class="btn gold" onclick="setStatus('${o.id}','delivered')">Mark delivered</button>`,
+  delivered:`<button class="btn" onclick="setStatus('${o.id}','confirmed')">Not delivered yet</button>`,
+  cancelled:`<button class="btn" onclick="setStatus('${o.id}','new')">Restore order</button>`}[o.status];
+ $('shf').innerHTML=B;openSheet()}
+async function setStatus(id,s){const o=D.orders.find(x=>x.id===id);
+ if(s==='cancelled'&&!(await ask({title:'Cancel order #'+o.number+'?',text:'The order stays in your list as “Cancelled” and is not counted in your sales.',yes:'Yes, cancel it',no:'Keep the order',danger:true})))return;
+ const {error}=await db.from('orders').update({status:s,updated_at:new Date().toISOString()}).eq('id',id);if(error)return toast(plain(error));
+ o.status=s;toast({confirmed:'Order confirmed',delivered:'Marked as delivered',cancelled:'Order cancelled',new:'Order restored'}[s]);openOrder(id);render(true)}
+async function delOrder(id){const o=D.orders.find(x=>x.id===id);
+ if(!(await ask({title:'Delete order #'+o.number+'?',text:'It will be removed for good and you can’t get it back. If the customer just changed their mind, use “Cancel order” instead.',yes:'Yes, delete',no:'Keep it',danger:true})))return;
+ const {error}=await db.from('orders').delete().eq('id',id);if(error)return toast(plain(error));D.orders=D.orders.filter(x=>x.id!==id);closeSheet();toast('Order deleted');render(true)}
+
+/* ---------- products ---------- */
+function products(){let L=D.prods.filter(p=>PF==='all'||collOfP(p)?.id===PF);if(PQ)L=L.filter(p=>p.name.toLowerCase().includes(PQ.toLowerCase()));
+ return `<div class="head"><div><h1 class="pt">Products</h1><p class="pst">${D.prods.length} product${D.prods.length===1?'':'s'} · changes show on your website right away</p></div><button class="btn main" onclick="editProduct()">Add product</button></div>
+ <input class="in search" placeholder="Search products" value="${esc(PQ)}" oninput="PQ=this.value;clearTimeout(window._q);window._q=setTimeout(()=>{render(true);const i=document.querySelector('.search');i.focus();i.setSelectionRange(99,99)},300)">
+ <div class="filters">${[{id:'all',name:'All'},...colls()].map(c=>`<button class="${PF===c.id?'on':''}" onclick="PF='${c.id}';render()">${esc(c.name)}<em>${c.id==='all'?D.prods.length:D.prods.filter(p=>collOfP(p)?.id===c.id).length}</em></button>`).join('')}</div>
+ ${L.length?L.map(p=>`<div class="prod"><div class="row">${p.photos[0]?`<img class="th" src="${esc(p.photos[0])}" alt="" loading="lazy">`:'<div class="th"></div>'}<div class="m"><b>${esc(p.name)}</b><small>${esc(where(p))}</small><span class="pr">${esc(priceLine(p))}</span> ${!p.visible?'<span class="pill p-hidden">Hidden</span>':p.sold_out?'<span class="pill p-sold">Sold out</span>':'<span class="pill p-live">On sale</span>'}</div></div>
+  <div class="acts4"><button class="btn sm" onclick="editProduct('${p.id}')">Edit</button><button class="btn sm" onclick="changePrice('${p.id}')">Change price</button><button class="btn sm" onclick="toggleSold('${p.id}')">${p.sold_out?'Mark available':'Mark sold out'}</button><button class="btn sm danger" onclick="delProduct('${p.id}')">Delete</button></div></div>`).join('')
+  :`<div class="card empty"><b>${PQ?'No product with this name':'No products yet'}</b>${PQ?'Try another word.':'Tap “Add product” to put your first piece on your website.'}</div>`}`}
+async function saveProd(id,patch,msg){const {data,error}=await db.from('products').update({...patch,updated_at:new Date().toISOString()}).eq('id',id).select().single();if(error){toast(plain(error));return false}const i=D.prods.findIndex(p=>p.id===id);D.prods[i]=data;if(msg)toast(msg);return true}
+async function toggleSold(id){const p=D.prods.find(x=>x.id===id);if(await saveProd(id,{sold_out:!p.sold_out},p.sold_out?'Back on sale on your website':'Marked sold out on your website'))render(true)}
+async function changePrice(id){const p=D.prods.find(x=>x.id===id);
+ const r=await ask({title:'Change price',text:p.name,form:`${p.offer!=='rent'?`<div class="fld"><label for="np">Price</label><div class="money"><input class="in" id="np" type="number" inputmode="decimal" min="0" step="any" value="${p.price??''}"></div><p class="hint">Leave empty to show “Price on request”.</p></div>`:''}${p.offer!=='sale'?`<div class="fld"><label for="nr">Rent price</label><div class="money"><input class="in" id="nr" type="number" inputmode="decimal" min="0" step="any" value="${p.rent_price??''}"></div></div>`:''}`,yes:'Save price',no:'Cancel',read:()=>({price:$('np')?numOrNull($('np').value):p.price,rent:$('nr')?numOrNull($('nr').value):p.rent_price})});
+ if(!r)return;if(await saveProd(id,{price:r.price,rent_price:r.rent},'New price saved'))render(true)}
+const numOrNull=v=>{v=String(v).trim().replace(',','.');if(v==='')return null;const n=+v;return isFinite(n)&&n>=0?n:null};
+async function delProduct(id){const p=D.prods.find(x=>x.id===id);
+ if(!(await ask({title:'Delete “'+p.name+'”?',text:'It will be removed from your website. You can’t get it back. To hide it for a while, use “Edit” and turn off “Show on my website” instead.',yes:'Yes, delete',no:'Keep it',danger:true})))return;
+ const {error}=await db.from('products').delete().eq('id',id);if(error)return toast(plain(error));
+ removeFiles(p.photos);D.prods=D.prods.filter(x=>x.id!==id);toast('Product deleted');render(true)}
+function storagePath(u){const k='/storage/v1/object/public/'+BUCKET+'/';const i=String(u).indexOf(k);return i>-1&&String(u).startsWith(SB)?decodeURIComponent(u.slice(i+k.length)):null}
+function removeFiles(urls){const paths=(urls||[]).map(storagePath).filter(Boolean);if(paths.length)db.storage.from(BUCKET).remove(paths).catch(()=>{})}
+
+/* product editor */
+let EP=null,EPorig=null,uploadedNow=[];
+function editProduct(id){const p=id?D.prods.find(x=>x.id===id):null;
+ const firstColl=PF!=='all'?PF:colls()[0]?.id;const firstSub=subsOf(firstColl)[0]?.id||null;
+ EP=p?JSON.parse(JSON.stringify(p)):{id:null,name:'',category_id:firstSub,price:null,rent_price:null,offer:'sale',description:'',details:'',tag:'',photos:[],sold_out:false,visible:true};
+ EP._coll=p?collOfP(p)?.id:firstColl;EPorig=p?[...p.photos]:[];uploadedNow=[];
+ $('sht').textContent=p?'Edit product':'Add product';drawEditor();
+ $('shf').innerHTML=`<button class="btn" onclick="cancelEdit()">Cancel</button><button class="btn main" id="savebtn" onclick="saveEditor()">${p?'Save changes':'Add product'}</button>`;openSheet()}
+function drawEditor(){const p=EP;const subs=subsOf(p._coll);if(!subs.find(s=>s.id===p.category_id))p.category_id=subs[0]?.id||null;const head=isHead(p.category_id);if(!head)p.offer='sale';
+ $('shb').innerHTML=`<div class="card"><div class="lab">Photos</div><p class="hint" style="margin:-2px 0 10px">The first photo is the main one customers see.</p>
+ <div class="phs">${p.photos.map((u,i)=>`<div class="ph"><img src="${esc(u)}" alt="">${i===0?'<div class="mn">Main photo</div>':''}<div class="b">${i?`<button onclick="mainPhoto(${i})">Make main</button>`:''}<button class="rm" onclick="removePhoto(${i})">Remove photo</button></div></div>`).join('')}
+ <button class="addph" onclick="pickPhotos()" id="addph">${svg('<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/>')}<span>Add photo</span></button></div></div>
+ <div class="card"><div class="fld"><label for="ename">Product name</label><input class="in" id="ename" value="${esc(p.name)}" placeholder="e.g. Ruby drop necklace" oninput="EP.name=this.value"></div>
+ <div class="fld"><div class="lab">Collection</div><div class="choice">${colls().map(c=>`<button class="${c.id===p._coll?'on':''}" onclick="EP._coll='${c.id}';EP.category_id=null;drawEditor()">${esc(c.name)}</button>`).join('')}</div></div>
+ <div class="fld" style="margin:0"><div class="lab">Category</div>${subs.length?`<div class="choice">${subs.map(s=>`<button class="${s.id===p.category_id?'on':''}" onclick="EP.category_id='${s.id}';drawEditor()">${esc(s.name)}</button>`).join('')}</div>`:'<p class="hint">This collection has no categories yet. Add one in the Categories tab.</p>'}</div></div>
+ <div class="card">${head?`<div class="fld"><div class="lab">For sale or for rent?</div><div class="choice">${[['sale','For sale'],['rent','For rent'],['both','Both']].map(([k,t])=>`<button class="${p.offer===k?'on':''}" onclick="EP.offer='${k}';drawEditor()">${t}</button>`).join('')}</div></div>`:''}
+ ${p.offer!=='rent'?`<div class="fld"><label for="eprice">Price</label><div class="money"><input class="in" id="eprice" type="number" inputmode="decimal" min="0" step="any" value="${p.price??''}" oninput="EP.price=numOrNull(this.value)"></div><p class="hint">Leave empty to show “Price on request”.</p></div>`:''}
+ ${p.offer!=='sale'?`<div class="fld"><label for="erent">Rent price</label><div class="money"><input class="in" id="erent" type="number" inputmode="decimal" min="0" step="any" value="${p.rent_price??''}" oninput="EP.rent_price=numOrNull(this.value)"></div></div>`:''}
+ <div class="fld"><label for="edesc">Description <span style="font-weight:400;color:var(--soft)">(optional)</span></label><textarea class="in" id="edesc" placeholder="One or two sentences about the piece" oninput="EP.description=this.value">${esc(p.description)}</textarea></div>
+ <div class="fld"><label for="edet">Details <span style="font-weight:400;color:var(--soft)">(optional)</span></label><input class="in" id="edet" value="${esc(p.details)}" placeholder="e.g. 18K Gold Plated · Swarovski Stone" oninput="EP.details=this.value"></div>
+ <div class="fld" style="margin:0"><div class="lab">Label on the photo <span style="font-weight:400;color:var(--soft)">(optional)</span></div><div class="choice">${['','New','Bestseller','Gift idea','Limited'].map(t=>`<button class="${(p.tag||'')===t?'on':''}" onclick="EP.tag='${t}';drawEditor()">${t||'No label'}</button>`).join('')}</div></div></div>
+ <div class="card" style="padding-top:2px;padding-bottom:2px"><label class="tog" style="border:0"><div><b>Show on my website</b><small>Turn off to hide it without deleting it</small></div><span class="sw"><input type="checkbox" ${p.visible?'checked':''} onchange="EP.visible=this.checked"><i></i></span></label>
+ <label class="tog"><div><b>Sold out</b><small>Customers see it but can’t order it</small></div><span class="sw"><input type="checkbox" ${p.sold_out?'checked':''} onchange="EP.sold_out=this.checked"><i></i></span></label></div>`}
+function mainPhoto(i){const [u]=EP.photos.splice(i,1);EP.photos.unshift(u);keepScroll(drawEditor)}
+async function removePhoto(i){if(!(await ask({title:'Remove this photo?',text:'It will no longer show on this product.',yes:'Yes, remove',no:'Keep it',danger:true})))return;EP.photos.splice(i,1);keepScroll(drawEditor)}
+function keepScroll(f){const b=$('shb'),y=b.scrollTop;f();b.scrollTop=y}
+function pickPhotos(){const f=$('fpick');f.value='';f.onchange=async()=>{const files=[...f.files];if(!files.length)return;const btn=$('addph');
+ for(let k=0;k<files.length;k++){if(btn)btn.querySelector('span').textContent=`Uploading ${k+1} of ${files.length}…`;$('savebtn').disabled=true;
+  try{const blob=await shrink(files[k]);const path=`${SHOP}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
+   const {error}=await db.storage.from(BUCKET).upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'});if(error)throw error;
+   const url=db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;EP.photos.push(url);uploadedNow.push(url)}
+  catch(e){toast(/load/i.test(e.message||'')?'This file is not a photo we can use. Try another one.':'The photo didn’t upload. Check your internet and try again.')}}
+ $('savebtn').disabled=false;keepScroll(drawEditor);toast(files.length>1?'Photos added':'Photo added')};f.click()}
+function shrink(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(new Error('load')),'image/jpeg',.86)};im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('load'))};im.src=url})}
+function cancelEdit(){removeFiles(uploadedNow.filter(u=>!EPorig.includes(u)));uploadedNow=[];EP=null;closeSheet()}
+async function saveEditor(){const p=EP;
+ if(!p.name.trim())return toast('Please write the product name');
+ if(!p.photos.length)return toast('Please add at least one photo');
+ if(!p.category_id)return toast('Please choose a category');
+ if(p.offer!=='sale'&&p.rent_price==null)return toast('Please write the rent price');
+ const row={name:p.name.trim(),category_id:p.category_id,price:p.offer==='rent'?null:p.price,rent_price:p.offer==='sale'?null:p.rent_price,offer:p.offer,description:p.description.trim(),details:p.details.trim(),tag:p.tag||'',photos:p.photos,sold_out:!!p.sold_out,visible:!!p.visible,updated_at:new Date().toISOString()};
+ const b=$('savebtn');b.disabled=true;b.textContent='Saving…';let res;
+ if(p.id)res=await db.from('products').update(row).eq('id',p.id).select().single();
+ else{const minSort=Math.min(0,...D.prods.map(x=>x.sort||0));res=await db.from('products').insert({...row,shop_id:SHOP,sort:minSort-1}).select().single()}
+ if(res.error){b.disabled=false;b.textContent=p.id?'Save changes':'Add product';return toast(plain(res.error))}
+ removeFiles(EPorig.filter(u=>!p.photos.includes(u)));
+ if(p.id){D.prods[D.prods.findIndex(x=>x.id===p.id)]=res.data}else D.prods.unshift(res.data);
+ uploadedNow=[];EP=null;closeSheet();toast(p.id?'Saved · your website is updated':'Product added to your website');render(true)}
+
+/* ---------- categories ---------- */
+function categories(){const count=id=>D.prods.filter(p=>p.category_id===id).length;
+ return `<div class="head"><div><h1 class="pt">Categories</h1><p class="pst">Your 3 collections and the categories inside each one.</p></div></div>
+ ${colls().map(c=>{const subs=subsOf(c.id);const tot=D.prods.filter(p=>collOfP(p)?.id===c.id).length;return `<div class="card"><h2 style="margin-bottom:2px"><span>${esc(c.name)}</span></h2><p class="hint" style="margin:0 0 10px">${tot} product${tot===1?'':'s'}</p>
+ <div style="display:flex;gap:8px;margin-bottom:6px"><button class="btn sm" onclick="renameCat('${c.id}')">Rename collection</button><button class="btn sm main" onclick="addCat('${c.id}')">Add category</button></div>
+ ${subs.map(s=>`<div class="cat"><div class="nm"><b>${esc(s.name)}</b><small>${count(s.id)} product${count(s.id)===1?'':'s'}</small></div><div class="bt"><button class="btn sm" onclick="renameCat('${s.id}')">Rename category</button><button class="btn sm danger" onclick="delCat('${s.id}')">Delete category</button></div></div>`).join('')||'<div class="cat"><span class="hint">No categories yet.</span></div>'}</div>`}).join('')}`}
+async function addCat(parent){const r=await ask({title:'Add category',text:'Inside '+cat(parent).name,form:`<div class="fld"><label for="cn">Category name</label><input class="in" id="cn" placeholder="e.g. Hair clips"></div>`,yes:'Add category',no:'Cancel',read:()=>$('cn').value.trim()});
+ if(!r)return;if(subsOf(parent).some(s=>s.name.toLowerCase()===r.toLowerCase()))return toast('This category already exists');
+ const sort=Math.max(-1,...subsOf(parent).map(s=>s.sort))+1;const {data,error}=await db.from('categories').insert({shop_id:SHOP,parent_id:parent,name:r,sort}).select().single();if(error)return toast(plain(error));D.cats.push(data);toast('Category added');render(true)}
+async function renameCat(id){const c=cat(id);const r=await ask({title:c.parent_id?'Rename category':'Rename collection',form:`<div class="fld"><label for="cn">New name</label><input class="in" id="cn" value="${esc(c.name)}"></div>`,yes:'Save name',no:'Cancel',read:()=>$('cn').value.trim()});
+ if(!r||r===c.name)return;const {error}=await db.from('categories').update({name:r}).eq('id',id);if(error)return toast(plain(error));c.name=r;toast('Name saved');render(true)}
+async function delCat(id){const c=cat(id);const n=D.prods.filter(p=>p.category_id===id).length;
+ if(n)return ask({title:'“'+c.name+'” still has '+n+' product'+(n>1?'s':''),text:'Move them to another category first (Products → Edit), or delete them. Then you can delete this category.',yes:'OK',no:null});
+ if(!(await ask({title:'Delete “'+c.name+'”?',text:'This category will be removed from your website.',yes:'Yes, delete',no:'Keep it',danger:true})))return;
+ const {error}=await db.from('categories').delete().eq('id',id);if(error)return toast(plain(error));D.cats=D.cats.filter(x=>x.id!==id);toast('Category deleted');render(true)}
+
+/* ---------- account ---------- */
+async function accountMenu(){const r=await ask({title:'My account',text:'Signed in as '+userName(user?.email),form:`<div class="stack"><button class="btn block" onclick="closeDlg('pw')">Change password</button><button class="btn block danger" onclick="closeDlg('out')">Sign out</button></div>`,yes:null,no:'Close'});
+ if(r==='out')signOut();if(r==='pw')changePw()}
+async function changePw(){const r=await ask({title:'Change password',text:'Choose a new password with at least 8 letters or numbers.',form:`<div class="fld"><label for="p1">New password</label><input class="in" id="p1" type="password" autocomplete="new-password"></div><div class="fld"><label for="p2">Write it again</label><input class="in" id="p2" type="password" autocomplete="new-password"></div>`,yes:'Save password',no:'Cancel',read:()=>{const a=$('p1').value,b=$('p2').value;if(a.length<8){toast('The password needs at least 8 letters or numbers');return undefined}if(a!==b){toast('The two passwords are not the same');return undefined}return a}});
+ if(!r)return;const {error}=await db.auth.updateUser({password:r});toast(error?(/different|same/i.test(error.message)?'Please choose a password you haven’t used before':plain(error)):'New password saved')}
+
+/* ---------- sheet & dialogs ---------- */
+function openSheet(){$('scrim').classList.add('on');$('sheet').classList.add('on');$('shb').scrollTop=0;document.body.style.overflow='hidden'}
+function closeSheet(){$('scrim').classList.remove('on');$('sheet').classList.remove('on');document.body.style.overflow=''}
+$('scrim').onclick=()=>{if(EP)cancelEdit();else closeSheet()};
+let dlgDone=null;
+function ask({title,text,form,yes='OK',no='Cancel',danger,read}){return new Promise(res=>{
+ $('dlg').innerHTML=`<h3>${esc(title)}</h3>${text?`<p>${esc(text)}</p>`:''}${form||''}<div class="bts">${no?`<button class="btn" id="dno">${no}</button>`:''}${yes?`<button class="btn ${danger?'danger fill':'main'}" id="dyes">${yes}</button>`:''}</div>`;
+ dlgDone=v=>{$('dlg').classList.remove('on');$('dscrim').classList.remove('on');dlgDone=null;res(v)};
+ if($('dno'))$('dno').onclick=()=>dlgDone(false);
+ if($('dyes'))$('dyes').onclick=()=>{if(read){const v=read();if(v===undefined)return;dlgDone(v===''?false:v)}else dlgDone(true)};
+ $('dscrim').classList.add('on');$('dlg').classList.add('on');const f=$('dlg').querySelector('input');if(f)setTimeout(()=>f.focus(),60);
+ $('dlg').querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('dyes'))$('dyes').click()}))})}
+function closeDlg(v){if(dlgDone)dlgDone(v||false)}
+$('dscrim').onclick=()=>closeDlg(false);
+boot();
+</script>
+</body></html>
